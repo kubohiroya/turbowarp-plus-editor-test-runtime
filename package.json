@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-plus-editor-test-runtime",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "A minimal TurboWarp Plus Editor runtime for package tests: the Editor's pinned VM and Scratch Blocks with one workspace, implementing the editor host contract",
   "type": "module",
   "license": "MPL-2.0",
@@ -35,8 +35,8 @@
     "test:browser": "npm run build && node --test test/*.browser.js"
   },
   "dependencies": {
-    "@kubohiroya/turbowarp-plus-editor-host": "0.1.1",
-    "@kubohiroya/turbowarp-plus-editor-test-runtime-blocks": "0.1.1",
+    "@kubohiroya/turbowarp-plus-editor-host": "^0.1.2",
+    "@kubohiroya/turbowarp-plus-editor-test-runtime-blocks": "^0.1.2",
     "esbuild": "0.28.2"
   },
   "devDependencies": {
