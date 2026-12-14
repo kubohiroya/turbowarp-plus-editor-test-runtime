@@ -43,6 +43,8 @@ await page.goto(server.url);
 await page.evaluate(project => setup(project), project);
 ```
 
+`serveEditorRuntime({script, files})` は `{url, close()}` で解決します。`url` は `/` で終わり、試験が終わったら `close()` を呼びます。`files` は配信するファイルをパスで追加・置き換えます（例：`{'project.json': '...'}`）。ページは同じサーバーから試験用のデータを取得できます。`files` のファイルは、runtime の同名のファイルより優先されます。サーバーは `127.0.0.1` の空いているポートで待ち受け、runtime の `dist/` と Blocks パッケージのディレクトリの外は配信しません。
+
 `EditorRuntime.start(container, {locale, project})` は、`EditorHost` に次を加えたもので解決します。
 - `workspace`：VM の編集対象を表示するワークスペース。
 - `loadProject(project)`

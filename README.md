@@ -43,6 +43,8 @@ await page.goto(server.url);
 await page.evaluate(project => setup(project), project);
 ```
 
+`serveEditorRuntime({script, files})` resolves with `{url, close()}`. `url` ends in `/`; call `close()` when the test ends. `files` adds or replaces served files by path, for example `{'project.json': '...'}`, so the page can fetch fixtures from the same server. A file in `files` takes precedence over one of the same name from the runtime. The server listens on `127.0.0.1` on a free port and serves nothing outside the runtime's `dist/` and the Blocks package's directory.
+
 `EditorRuntime.start(container, {locale, project})` resolves with an `EditorHost` plus:
 - `workspace`: the workspace that shows the VM's editing target.
 - `loadProject(project)`
